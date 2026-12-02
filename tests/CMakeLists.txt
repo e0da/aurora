@@ -62,7 +62,7 @@ if (AURORA_ENABLE_GX)
   endif ()
 endif ()
 aurora_copy_runtime_dlls(pad_adapter_tests)
-gtest_discover_tests(pad_adapter_tests)
+gtest_discover_tests(pad_adapter_tests DISCOVERY_TIMEOUT 30)
 
 add_executable(time_tests
   time_test.cpp
