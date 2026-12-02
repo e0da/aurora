@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+git submodule update --init --recursive
+if [ "$(uname -s)" = Darwin ]; then
+  sqlite=$(brew --prefix sqlite)
+  export CXXFLAGS="-I$sqlite/include ${CXXFLAGS-}"
+  export LDFLAGS="-L$sqlite/lib ${LDFLAGS-}"
+fi
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 3
+ctest --test-dir build --output-on-failure

@@ -46,3 +46,14 @@ See [docs/building.md](docs/building.md) for build instructions, CMake integrati
 ### License
 
 Aurora is licensed under the [MIT License](LICENSE).
+
+## Local verification
+
+Run `scripts/verify-local` with mise and Python 3 available. Builds the native CMake release configuration and runs the CTest suite.
+The command checks a committed candidate in a disposable checkout and scans
+its Git history for secrets.
+
+After pushing the candidate, run
+`scripts/verify-local --publish-to e0da/aurora --branch <branch>` to publish
+the receipt and the `verification` status for that exact head. Verify every
+head in the selected merge prefix.
